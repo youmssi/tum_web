@@ -47,6 +47,8 @@ Lancez ensuite les conteneurs app et web avec les variables ci-dessous.
 | `INTERNAL_API_URL`            | Adresse utilisée par le web pour joindre l'app sur votre réseau privé.        |
 | `INTERNAL_SERVICE_TOKEN`      | Secret partagé entre web et app. Utilisez la même valeur des deux côtés.      |
 
+Les variables qui commencent par `NEXT_PUBLIC_` sont intégrées au code du navigateur : passez-les comme arguments de construction de l'image web (`docker build --build-arg NEXT_PUBLIC_API_BASE_URL=...`), et non au démarrage du conteneur.
+
 ### App
 
 | Variable                                                                 | Description                                                                                                     |

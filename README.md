@@ -277,21 +277,32 @@ pnpm start
 
 The `Dockerfile` uses a multi-stage build: `deps → builder → runner`. The final image is minimal Node 22 Alpine with a non-root user.
 
+`NEXT_PUBLIC_*` values are built into the browser code, so pass them as build arguments; server
+settings are passed when the container runs.
+
 ```bash
 # Build the image
-docker build -t tum-web:latest .
+docker build -t tum-web:latest \
+  --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.example.com \
+  --build-arg NEXT_PUBLIC_BETTER_AUTH_URL=https://app.example.com \
+  --build-arg NEXT_PUBLIC_SITE_URL=https://app.example.com \
+  .
 
 # Run the container
 docker run -p 3000:3000 \
-  -e NEXT_PUBLIC_API_BASE_URL=https://api.example.com \
   -e BETTER_AUTH_URL=https://app.example.com \
-  -e NEXT_PUBLIC_BETTER_AUTH_URL=https://app.example.com \
   -e BETTER_AUTH_SECRET=<strong-secret> \
   -e DATABASE_URL=postgresql://tum:<pw>@db:5432/tum \
   -e INTERNAL_API_URL=http://app:8080 \
   -e INTERNAL_SERVICE_TOKEN=<token> \
   tum-web:latest
 ```
+
+### Production (Google Cloud Run)
+
+Production runs on Cloud Run within its free tier. `.github/workflows/deploy-cloud-run.yml`
+builds and deploys every push to `main` once the project is set up; see
+[deploy/cloud-run.md](deploy/cloud-run.md) for the one-time setup and the domain switch.
 
 ### CI / GHCR
 
