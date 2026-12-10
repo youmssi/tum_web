@@ -47,6 +47,8 @@ Then start the app and web containers with the variables below.
 | `INTERNAL_API_URL`            | URL the web uses to reach the app on your private network.        |
 | `INTERNAL_SERVICE_TOKEN`      | Shared secret between web and app. Use the same value on both.    |
 
+Variables starting with `NEXT_PUBLIC_` are built into the browser code: pass them as build arguments when you build the web image (`docker build --build-arg NEXT_PUBLIC_API_BASE_URL=...`), not when the container starts.
+
 ### App
 
 | Variable                                                                 | Description                                                                                              |

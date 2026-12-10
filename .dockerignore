@@ -11,3 +11,7 @@ Dockerfile
 .dockerignore
 .github
 coverage
+e2e
+test-results
+playwright-report
+deploy
